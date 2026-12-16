@@ -1,22 +1,16 @@
 source "https://rubygems.org"
 
-# GitHub Pages builds this site from /docs on master with the github-pages
-# gem. That gem pins Jekyll and kramdown, so those gems are not pinned here.
-# Bumping them on their own cannot move past the Pages stack.
-gem "github-pages", group: :jekyll_plugins
-
-# Theme named in _config.yml. The exact version comes from github-pages.
-gem "minima", "~> 2.0"
+# Deployed by .github/workflows/pages.yml. The github-pages meta-gem is
+# intentionally absent: it pins kramdown and installs every Pages theme.
+# This file lists only what the templates and stylesheets actually use.
+gem "jekyll", "~> 3.10"
+gem "kramdown", "~> 2.4"
+gem "kramdown-parser-gfm", "~> 1.1"
+gem "webrick", "~> 1.8"
 
 group :jekyll_plugins do
-  gem "jekyll-feed"
-  gem "jemoji"
-  gem "jekyll-seo-tag"
+  gem "jekyll-paginate", "~> 1.1"
 end
-
-# Sass sources are vendored in _sass/bourbon. Stay on 5.x so the gem's
-# load path still matches those files. 7.x is a different library.
-gem "bourbon", "~> 5.1"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]

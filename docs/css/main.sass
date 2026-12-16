@@ -3,7 +3,17 @@
 
 @import 'syntax-highlighting'
 
-@import 'bourbon/bourbon'
+// The two Bourbon mixins this stylesheet uses. The rest of Bourbon is unused.
+@mixin clearfix
+  &:after
+    content: ""
+    display: table
+    clear: both
+
+@mixin box-sizing($box)
+  -webkit-box-sizing: $box
+  -moz-box-sizing: $box
+  box-sizing: $box
 
 .cf
   @include clearfix
@@ -441,7 +451,8 @@ body
       margin-bottom: 12px
       padding-top: 2px
       p
-        padding: 0 0 golden-ratio(1rem,  1)
+        // golden-ratio(1rem, 1) from Bourbon, kept as the compiled value
+        padding: 0 0 1.618rem
     ol li
       list-style-type: decimal
   .bottom-teaser
