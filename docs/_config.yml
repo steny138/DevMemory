@@ -45,16 +45,26 @@ social:
 
 # Build settings
 markdown: kramdown
-theme: minima
 permalink: pretty
 highlighter: rouge
 paginate: 5
 plugins:
-  - jekyll-feed
-
-gems:
-  - jemoji
   - jekyll-paginate
+
+# Match the kramdown options GitHub Pages applies, so fenced code blocks
+# and header ids stay the same as the live site.
+kramdown:
+  input: GFM
+  hard_wrap: false
+  gfm_quirks: paragraph_end
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    default_lang: plaintext
+  math_engine: mathjax
+  template: ""
+
+sass:
+  style: compressed
   
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
