@@ -51,8 +51,6 @@ highlighter: rouge
 paginate: 5
 plugins:
   - jekyll-feed
-
-gems:
   - jemoji
   - jekyll-paginate
   

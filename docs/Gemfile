@@ -1,36 +1,25 @@
 source "https://rubygems.org"
 
-# Hello! This is where you manage which Jekyll version is used to run.
-# When you want to use a different version, change it below, save the
-# file and run `bundle install`. Run Jekyll with `bundle exec`, like so:
-#
-#     bundle exec jekyll serve
-#
-# This will help ensure the proper Jekyll version is running.
-# Happy Jekylling!
-gem "jekyll", "~> 3.8.5"
+# GitHub Pages builds this site from /docs on master with the github-pages
+# gem. That gem pins Jekyll and kramdown, so those gems are not pinned here.
+# Bumping them on their own cannot move past the Pages stack.
+gem "github-pages", group: :jekyll_plugins
 
-# This is the default theme for new Jekyll sites. You may change this to anything you like.
+# Theme named in _config.yml. The exact version comes from github-pages.
 gem "minima", "~> 2.0"
 
-# If you want to use GitHub Pages, remove the "gem "jekyll"" above and
-# uncomment the line below. To upgrade, run `bundle update github-pages`.
 group :jekyll_plugins do
-  gem "jekyll-feed", "~> 0.6"
-  gem 'bourbon'
-  gem 'jemoji'
+  gem "jekyll-feed"
+  gem "jemoji"
   gem "jekyll-seo-tag"
-  gem "github-pages"
 end
 
-# If you have any plugins, put them here!
-group :jekyll_plugins do
-  gem "jekyll-feed", "~> 0.6"
-end
+# Sass sources are vendored in _sass/bourbon. Stay on 5.x so the gem's
+# load path still matches those files. 7.x is a different library.
+gem "bourbon", "~> 5.1"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
 # Performance-booster for watching directories on Windows
 gem "wdm", "~> 0.1.0" if Gem.win_platform?
-
